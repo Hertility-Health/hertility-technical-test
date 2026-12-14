@@ -1,63 +1,28 @@
+@font-face {
+  font-family: 'Work Sans';
+  src: url('/fonts/work-sans-latin-wght-normal.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
-  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
-  font-weight: 400;
-
-  color-scheme: light dark;
-  color: #213547;
-  background-color: #ffffff;
-
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
+  font: 16px/1.45 'Work Sans', Arial, sans-serif;
+  --ink: #11100f;
+  --muted: #605955;
+  --line: #e2deda;
+  --paper: #faf8f5;
+  color: var(--ink);
+  background: white;
   -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
 }
 
-h1 {
-  font-size: 3.2em;
-  font-size: 24px;
-}
-
-h2 {
-  font-size: 16px;
-  font-weight: 400;
-  text-transform: uppercase;
-  opacity: 0.2;
-}
-
-.results {
-  width: fit-content; 
-  margin: 0 auto;
-}
-
-.resultsHeader {
-  display: flex;
-  justify-content: space-between;
-  padding-left: 10px;
-}
-.resultsHeader > p {
-  width: 200px;
-  text-align: left;
-  text-transform: uppercase;
-}
-
-.resultsList {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.resultsItem {
-  display: flex;
-  justify-content: space-between;
-  padding-left: 10px;
-  background-color: #e6e6e6;
-  border-radius: 6px;
-  box-shadow: #929292 0px 0px 4px;
-}
-
-.resultsItem > p {
-  width: 200px;
-  text-align: left;
-  text-transform: uppercase;
+*, *::before, *::after { box-sizing: border-box; }
+:where(body, h1, p, fieldset, legend, ul) { margin: 0; padding: 0; }
+fieldset { border: 0; min-width: 0; }
+button { font: inherit; color: inherit; padding: 0; border: 0; background: none; }
+button, label { cursor: pointer; }
+button:focus-visible, a:focus-visible, input:focus-visible + .card {
+  outline: 3px solid #8057aa;
+  outline-offset: 3px;
 }

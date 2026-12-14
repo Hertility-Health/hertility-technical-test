@@ -2,8 +2,8 @@ import express from "express";
 import cors from "cors";
 import { resultsRouter } from "./routers/results";
 
-const PORT = 52863;
-const HOST = "0.0.0.0";
+const PORT = Number(process.env.PORT ?? 52863);
+const HOST = process.env.HOST ?? "0.0.0.0";
 
 function main() {
     const app = express();
@@ -11,15 +11,11 @@ function main() {
     app.use(cors());
     app.use(express.json());
 
-    const router = express.Router();
-
-    /* health check path */
-    router.get("/", (_req, res) => {
+    app.get("/", (_req, res) => {
         res.send("OK");
     });
 
-   // api routers
-   app.use("/results", resultsRouter); 
+    app.use("/results", resultsRouter);
 
     app.listen(PORT, HOST, () => {
         console.log(`Started API on ${HOST}:${PORT} 🚀 ✨`);

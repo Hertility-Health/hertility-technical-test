@@ -1,20 +1,7 @@
-interface HormoneResults {
-    code: string;
-    units: string;
-    value: number;
-}
-
-interface Results {
-	id: number;
-    userId: number;
-    hormoneResults: Array<HormoneResults>;
-}
+import type { RawResult } from "../../../shared/results";
+import results from "../data/results.json";
 
 // this would normally be a database query - you don't need to change this function
-export async function fetchResults() {
-    const json: { default: Results[] } = await import("../data/results.json", {
-        assert: { type: "json" },
-    });
-	const results = json.default;
+export async function fetchResults(): Promise<RawResult[]> {
     return results;
 }
